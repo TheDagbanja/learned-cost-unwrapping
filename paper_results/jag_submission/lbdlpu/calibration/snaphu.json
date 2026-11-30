@@ -1,0 +1,75 @@
+{
+  "split": "val",
+  "information": "supplied simulated coherence",
+  "initialization": "mcf",
+  "index_sha256": "b06fbc6b288fdb8857c54cf5c06eb6d92bc2821bf56cfbc36b9f2ba45037f5dd",
+  "limit": null,
+  "selected": {
+    "cost": "smooth",
+    "looks": 1.0,
+    "mean_rmse": 1.8050491950345662,
+    "n": 1000
+  },
+  "candidates": [
+    {
+      "cost": "smooth",
+      "looks": 1.0,
+      "mean_rmse": 1.8050491950345662,
+      "n": 1000
+    },
+    {
+      "cost": "smooth",
+      "looks": 4.0,
+      "mean_rmse": 1.8363664851009414,
+      "n": 1000
+    },
+    {
+      "cost": "smooth",
+      "looks": 8.0,
+      "mean_rmse": 1.8593346263850172,
+      "n": 1000
+    },
+    {
+      "cost": "smooth",
+      "looks": 16.0,
+      "mean_rmse": 1.8649973813704759,
+      "n": 1000
+    },
+    {
+      "cost": "smooth",
+      "looks": "scene",
+      "mean_rmse": 1.868543124355945,
+      "n": 1000
+    },
+    {
+      "cost": "defo",
+      "looks": 1.0,
+      "mean_rmse": 1.8925515299626106,
+      "n": 1000
+    },
+    {
+      "cost": "defo",
+      "looks": 16.0,
+      "mean_rmse": 1.9606204416388118,
+      "n": 1000
+    },
+    {
+      "cost": "defo",
+      "looks": "scene",
+      "mean_rmse": 1.9938693227026196,
+      "n": 1000
+    },
+    {
+      "cost": "defo",
+      "looks": 8.0,
+      "mean_rmse": 2.013070093847905,
+      "n": 1000
+    },
+    {
+      "cost": "defo",
+      "looks": 4.0,
+      "mean_rmse": 2.048952666466705,
+      "n": 1000
+    }
+  ]
+}

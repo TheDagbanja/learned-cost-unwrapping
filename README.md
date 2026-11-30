@@ -1,24 +1,28 @@
 # Tail-robust InSAR phase unwrapping with learned optimization costs
 
-Research code for **Learned Optimization Costs for Tail-Robust InSAR Phase
-Unwrapping**. The method predicts signed horizontal and vertical ambiguity
-probabilities, converts them to optimization costs, and uses a
-residue-constrained minimum-cost-flow (MCF) solver to recover a globally
-feasible unwrapped phase.
+Research code for **Signed Learned Costs for Network-Flow InSAR Phase
+Unwrapping: C-Band Failure Tails and Cross-Band Limits**. A learned edge
+predictor assigns direction-dependent costs to integer ambiguity corrections
+in a residue-constrained minimum-cost-flow solver.
 
-The current repository supports the reconstructed evaluation used for the JAG
-manuscript: fair SNAPHU calibration and sensitivity analysis, complete
-cycle-slip decomposition, tail-risk metrics, same-predictor signed/unsigned
-ablations, strict leave-one-deformation-mechanism-out (LODO) training, reference
-provenance audits, uncertainty calibration, real-event disagreement ranking,
-and independent GPS validation.
+## JAG results and reproduction
 
-## Main result
+On 1,000 held-out simulated C-band scenes, signed decoding reduced CVaR95
+RMSE from 6.18 to 2.79 rad across seeds 42–44 relative to a separately
+trained unsigned head. A sign-neutral probability control from the same
+signed checkpoints yielded 6.15 rad. In the matched training-wavelength
+experiment, L-band training improved both decoders on dense simulated
+L-band fields and narrowed the signed benefit from 0.112 to 0.032
+percentage points. Ridgecrest provides the field check of local
+integer-branch disagreement.
 
-The evidence supports a failure-tail claim rather than universal superiority:
-learned costs reduce catastrophic whole-cycle failures under global constraints,
-but the benefit depends on the relationship between training and deployment
-distributions.
+The [JAG reproduction guide](paper_results/jag_submission/README.md) links
+the per-scene and per-field scores, run settings, independent SNAPHU
+calibration, LB-DLPU scoring replay, and GNSS and UAVSAR audits. It gives
+commands for recomputing the headline tables from the saved scores and
+rerunning the training.
+
+## Fixed-checkpoint C-band benchmark
 
 On the 1,000-scene simulated test split:
 
@@ -36,12 +40,10 @@ then frozen for the test comparison. Strict LODO evaluation gives the learned
 signed-cost method the lowest reported mean and tail error in every fold, while
 the fault holdout remains strongly heavy-tailed. Synthetic entropy ranking
 achieves AUROC 0.918 and average precision 0.171; a 20% review budget captures
-86.9% of cycle-error pixels. On the real earthquake cases, the solver-based
-methods are tied at the reported GPS precision, and entropy is interpreted as a
-review-ranking signal rather than calibrated real-domain error probability.
+86.9% of cycle-error pixels. Field results distinguish retained-station agreement from mapped cycle differences.
+Entropy provides a review-ranking signal on observed events.
 
-Small machine-readable summaries supporting these statements are committed in
-[`paper_results`](paper_results/README.md). Large per-scene outputs are ignored.
+The [results index](paper_results/README.md) lists the curated benchmark outputs.
 
 ## Implemented components
 
@@ -63,11 +65,12 @@ Small machine-readable summaries supporting these statements are committed in
 - Zero-shot Sentinel-1 unwrapping, real-event solver-disagreement ranking, and
   GPS line-of-sight validation.
 
-The five-class capacity ablation reported in the paper was produced from a
-separate experimental checkpoint run and is not required for the core fair
-benchmark. The current public MCF path uses the
-three-class head. The repository does not redistribute third-party datasets,
-large rasters, or model weights.
+The separate [LB-DLPU transfer and signedness protocol](paper_results/jag_submission/README.md#replay-the-other-comparisons)
+evaluates frozen C-band transfer, three-class adaptation with two target
+definitions, and same-checkpoint signedness on the simulated L-band release.
+The JAG experiments also include a paired wavelength factorial and a graded
+phase-injection sweep on UAVSAR SLCs. Large rasters, third-party datasets,
+and model weights are distributed separately.
 
 ## Repository layout
 
@@ -247,7 +250,30 @@ Calibration and evaluation use disjoint complete scenes. Real-event analysis
 uses entropy only as a ranking score against solver disagreement and sparse GPS
 residuals.
 
-### 9. Reproduce the GPS tables
+### 9. Compare Sentinel-1 solutions on shared GNSS support
+
+The field protocol identifies the bundled ASF HyP3 product as GAMMA MCF.
+Standalone SNAPHU uses the same wrapped-phase windows and measured coherence.
+The cycle maps align the two solutions within components and locate relative
+integer differences. GNSS LOS residuals use the same stations for all methods.
+
+```bash
+python -m scripts.run_sentinel1_snaphu --out results/sentinel1_snaphu_jag --jobs 4
+python -m scripts.map_sentinel1_cycle_disagreement --run results/sentinel1_snaphu_jag
+
+python -m scripts.run_ridgecrest_snaphu_sensitivity \
+  --out results/ridgecrest_snaphu_sensitivity --padding 128 --jobs 3
+python -m scripts.score_ridgecrest_snaphu_sensitivity \
+  --runs results/ridgecrest_snaphu_sensitivity \
+  --ucsd-archive data/Ridgecrest/SV_los_original.zip
+```
+
+The Ridgecrest scoring command takes the unmodified 500 m LOS archive from
+the [UCSD Ridgecrest data release](https://topex.ucsd.edu/SV_7.1/index.html).
+The local datum, region and comparison points are set using the primary
+comparison before inspecting the alternative configurations.
+
+The archived GNSS table can be reproduced with:
 
 ```bash
 python -m scripts.reproduce_gps_tables \
@@ -267,6 +293,25 @@ python -m scripts.plot_representative_methods --help
 Use `--help` on any script for its current file and output arguments. Figure
 selection is driven by paired per-scene tables rather than manual cherry-picking.
 
+### 11. Reproduce the L-band transfer diagnostics
+
+The factorial reuses base displacement fields across two wavelengths and
+two noise regimes. The graded UAVSAR sweep uses fixed supports and paired
+phase increments at each assigned noise dose. Use the verified frozen source
+and three observation-congruent checkpoints from seeds 42–44.
+
+```bash
+python -m scripts.run_transfer_diagnostics factorial --help
+python -m scripts.run_transfer_diagnostics sweep --help
+python -m scripts.run_uavsar_archive_check --help
+python -m scripts.plot_jag_transfer --help
+```
+
+Use `--preflight` to inspect the fields, SLC coverage, injection gradients,
+or indexed training support independently of solver results. Completed scored
+runs provide a manifest, paired CSV rows, and a JSON report. Sharded runs use
+shared calibration and are merged only after verifying coverage of every arm.
+
 ## Evaluation conventions
 
 - Remove one global phase offset before aligned RMSE.
@@ -279,6 +324,8 @@ selection is driven by paired per-scene tables rather than manual cherry-picking
   separation.
 - Call real solver differences disagreement unless an independent observation
   supplies the endpoint.
+
+The curated release includes per-scene score tables under `paper_results/jag_submission/`.
 
 ## License and third-party data
 

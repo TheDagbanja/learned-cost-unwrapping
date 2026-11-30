@@ -1,11 +1,15 @@
 # Curated results for the JAG manuscript
 
 This directory contains small, machine-readable outputs that support the
-tables and claims in **Learned Optimization Costs for Tail-Robust InSAR Phase
-Unwrapping**. Large per-scene files, model checkpoints, source rasters, and
-generated figures remain outside Git.
+tables and claims in **Signed Learned Costs for Network-Flow InSAR Phase Unwrapping: C-Band
+Failure Tails and Cross-Band Limits**. This directory contains curated
+summaries and the score tables for the JAG experiments.
 
 ## Contents
+
+- [JAG reproduction guide and release](jag_submission/README.md) covers the
+  replicated C-band and matched-wavelength experiments, the LB-DLPU scoring
+  replay, and the field checks.
 
 - `fair_benchmark/`: the 1,000-scene simulated summary, the independent SNAPHU
   calibration grid, the TanDEM-X/SRTM SNAPHU sensitivity grid, the

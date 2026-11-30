@@ -27,16 +27,17 @@ LAMBDA_C_BAND = 0.055465763
 CM_PER_RAD = LAMBDA_C_BAND / (4 * math.pi) * 100
 
 # Wong palette, matching scripts/paper_figures.py.
-C = {"snaphu": "#E69F00", "ours": "#0072B2", "denet": "#56B4E9",
+C = {"snaphu": "#E69F00", "hyp3_gamma": "#E69F00", "ours": "#0072B2", "denet": "#56B4E9",
      "dl": "#D55E00", "other": "#999999"}
-SOLVER = {"snaphu", "ours", "denet"}
+SOLVER = {"snaphu", "hyp3_gamma", "ours", "denet", "fused"}
 
 
 def _fnum(s):
     try:
-        return float(s)
+        value = float(s)
     except (ValueError, TypeError):
         return None
+    return value if math.isfinite(value) else None
 
 
 def main():
@@ -72,6 +73,8 @@ def main():
         kept.append((r["station"], gps, vals))
 
     kept.sort(key=lambda x: x[1])                       # sort by GPS LOS phase
+    if not kept:
+        raise SystemExit("No common stations passed the coherence gate.")
     stations = [k[0] for k in kept]
     gps = np.array([k[1] for k in kept])
     x = np.arange(len(kept))

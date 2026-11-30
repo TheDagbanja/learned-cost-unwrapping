@@ -1,0 +1,134 @@
+{
+  "experiment": "factorial",
+  "complete": true,
+  "preflight": false,
+  "range": null,
+  "fields": 1000,
+  "calibration_fields": 12,
+  "pixel_spacing_m": 20,
+  "wavelengths_m": {
+    "C": 0.0555,
+    "L": 0.238403545
+  },
+  "l_wavelength_source": "Gulf Coast UAVSAR annotation, nominal L-band sensitivity",
+  "regimes": {
+    "higher": [
+      [
+        0.5,
+        0.96
+      ],
+      8
+    ],
+    "lower": [
+      [
+        0.25,
+        0.76
+      ],
+      4
+    ]
+  },
+  "base_los_p99_p01_span_m": {
+    "smooth": [
+      0.06,
+      0.18
+    ],
+    "mixed": [
+      0.14,
+      0.36
+    ],
+    "dense": [
+      0.25,
+      0.75
+    ]
+  },
+  "dense_localized_step_m": [
+    0.15,
+    0.32
+  ],
+  "seed_family": 20261127,
+  "lb_support": "clean phase expressed in LOS-equivalent metres",
+  "primary": "Dense L-band mean slipped-pixel fraction, equal-weight regime interaction (adapted neutral - adapted signed) - (frozen neutral - frozen signed)",
+  "alignment": "Nearest clean observed-congruent lift, global modal integer alignment",
+  "checkpoints": {
+    "frozen": {
+      "path": "checkpoints/edge_dlpu_clean.pt",
+      "sha256": "c09dbc6c4669ad04b8135253f4dcd02bd91f8e13970d17cf23111348fa7316bc"
+    },
+    "adapted42": {
+      "path": "results/lbdlpu/observed_seed42_20261126_162138/fit/final.pt",
+      "sha256": "d6c7e65c9865d3b385bb256c4ceabe3690aad474c9b73ca67daa5e94d02b2692",
+      "training": {
+        "kind": "adapted",
+        "seed": 42,
+        "classes": 3,
+        "epochs": 25,
+        "source_sha256": "c09dbc6c4669ad04b8135253f4dcd02bd91f8e13970d17cf23111348fa7316bc",
+        "index_sha256": "b06fbc6b288fdb8857c54cf5c06eb6d92bc2821bf56cfbc36b9f2ba45037f5dd",
+        "limit": null,
+        "lr": 2e-05,
+        "amp": true,
+        "batch_size": 4,
+        "weight_decay": 0.05,
+        "checkpoint_rule": "fixed final epoch",
+        "edge_target": "observed-congruent"
+      }
+    },
+    "adapted43": {
+      "path": "results/lbdlpu/observed_seeds42_43_44_20261127_095513/fit_seed43/final.pt",
+      "sha256": "ae8a63233982e4d4a5873041de9fb1c6d6be4f097df968480b5ae7c617d1fb91",
+      "training": {
+        "kind": "adapted",
+        "seed": 43,
+        "classes": 3,
+        "epochs": 25,
+        "source_sha256": "c09dbc6c4669ad04b8135253f4dcd02bd91f8e13970d17cf23111348fa7316bc",
+        "index_sha256": "b06fbc6b288fdb8857c54cf5c06eb6d92bc2821bf56cfbc36b9f2ba45037f5dd",
+        "limit": null,
+        "lr": 2e-05,
+        "amp": true,
+        "batch_size": 4,
+        "weight_decay": 0.05,
+        "checkpoint_rule": "fixed final epoch",
+        "edge_target": "observed-congruent"
+      }
+    },
+    "adapted44": {
+      "path": "results/lbdlpu/observed_seeds42_43_44_20261127_095513/fit_seed44/final.pt",
+      "sha256": "38e682328f83581899ceffd0afbb6a9612a31ff1ec4c15482d359e73ad0da2e3",
+      "training": {
+        "kind": "adapted",
+        "seed": 44,
+        "classes": 3,
+        "epochs": 25,
+        "source_sha256": "c09dbc6c4669ad04b8135253f4dcd02bd91f8e13970d17cf23111348fa7316bc",
+        "index_sha256": "b06fbc6b288fdb8857c54cf5c06eb6d92bc2821bf56cfbc36b9f2ba45037f5dd",
+        "limit": null,
+        "lr": 2e-05,
+        "amp": true,
+        "batch_size": 4,
+        "weight_decay": 0.05,
+        "checkpoint_rule": "fixed final epoch",
+        "edge_target": "observed-congruent"
+      }
+    }
+  },
+  "device": "cuda",
+  "bootstrap": 2000,
+  "cost_scale": 1000,
+  "controls": [
+    "signed",
+    "neutral_cost"
+  ],
+  "calibration_sha256": "c9e7634dc2145c96650c3b817adc1ffe103d73327063a31bc3859229a7b4f9a1",
+  "merged_parts": [
+    "results/transfer_diagnostics_20261127_075036/parallel/factorial_130_238",
+    "results/transfer_diagnostics_20261127_075036/parallel/factorial_238_347",
+    "results/transfer_diagnostics_20261127_075036/parallel/factorial_347_456",
+    "results/transfer_diagnostics_20261127_075036/parallel/factorial_456_565",
+    "results/transfer_diagnostics_20261127_075036/parallel/factorial_565_673",
+    "results/transfer_diagnostics_20261127_075036/parallel/factorial_673_782",
+    "results/transfer_diagnostics_20261127_075036/parallel/factorial_782_891",
+    "results/transfer_diagnostics_20261127_075036/parallel/factorial_891_1000"
+  ],
+  "prefix_sha256": "7bf8f4c4b811b6de4fd9731bc7002eedd167324a009040e2d78b6ffac7d69546"
+}

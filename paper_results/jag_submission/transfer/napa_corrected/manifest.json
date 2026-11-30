@@ -1,0 +1,173 @@
+{
+  "case": "napa",
+  "complete": true,
+  "preflight": false,
+  "diagnostic": false,
+  "data": "data/real/south_napa",
+  "checkpoints": {
+    "frozen": {
+      "path": "checkpoints/edge_dlpu_clean.pt",
+      "sha256": "c09dbc6c4669ad04b8135253f4dcd02bd91f8e13970d17cf23111348fa7316bc"
+    },
+    "adapted42": {
+      "path": "results/lbdlpu/observed_seed42_20261126_162138/fit/final.pt",
+      "sha256": "d6c7e65c9865d3b385bb256c4ceabe3690aad474c9b73ca67daa5e94d02b2692",
+      "training": {
+        "kind": "adapted",
+        "seed": 42,
+        "classes": 3,
+        "epochs": 25,
+        "source_sha256": "c09dbc6c4669ad04b8135253f4dcd02bd91f8e13970d17cf23111348fa7316bc",
+        "index_sha256": "b06fbc6b288fdb8857c54cf5c06eb6d92bc2821bf56cfbc36b9f2ba45037f5dd",
+        "limit": null,
+        "lr": 2e-05,
+        "amp": true,
+        "batch_size": 4,
+        "weight_decay": 0.05,
+        "checkpoint_rule": "fixed final epoch",
+        "edge_target": "observed-congruent"
+      }
+    },
+    "adapted43": {
+      "path": "results/lbdlpu/observed_seeds42_43_44_20261127_095513/fit_seed43/final.pt",
+      "sha256": "ae8a63233982e4d4a5873041de9fb1c6d6be4f097df968480b5ae7c617d1fb91",
+      "training": {
+        "kind": "adapted",
+        "seed": 43,
+        "classes": 3,
+        "epochs": 25,
+        "source_sha256": "c09dbc6c4669ad04b8135253f4dcd02bd91f8e13970d17cf23111348fa7316bc",
+        "index_sha256": "b06fbc6b288fdb8857c54cf5c06eb6d92bc2821bf56cfbc36b9f2ba45037f5dd",
+        "limit": null,
+        "lr": 2e-05,
+        "amp": true,
+        "batch_size": 4,
+        "weight_decay": 0.05,
+        "checkpoint_rule": "fixed final epoch",
+        "edge_target": "observed-congruent"
+      }
+    },
+    "adapted44": {
+      "path": "results/lbdlpu/observed_seeds42_43_44_20261127_095513/fit_seed44/final.pt",
+      "sha256": "38e682328f83581899ceffd0afbb6a9612a31ff1ec4c15482d359e73ad0da2e3",
+      "training": {
+        "kind": "adapted",
+        "seed": 44,
+        "classes": 3,
+        "epochs": 25,
+        "source_sha256": "c09dbc6c4669ad04b8135253f4dcd02bd91f8e13970d17cf23111348fa7316bc",
+        "index_sha256": "b06fbc6b288fdb8857c54cf5c06eb6d92bc2821bf56cfbc36b9f2ba45037f5dd",
+        "limit": null,
+        "lr": 2e-05,
+        "amp": true,
+        "batch_size": 4,
+        "weight_decay": 0.05,
+        "checkpoint_rule": "fixed final epoch",
+        "edge_target": "observed-congruent"
+      }
+    }
+  },
+  "cost_scale": 1000,
+  "device": "cuda",
+  "batch_size": 4,
+  "torch": "2.5.1+cu124",
+  "numpy": "2.0.2",
+  "snaphu": {
+    "cost": "smooth",
+    "looks": 1,
+    "included": true,
+    "init": "mcf"
+  },
+  "inputs": {
+    "gnss/DIXN.tenv3": {
+      "bytes": 1062432,
+      "sha256": "8e3a5e8934b10679ad2d8da9fb5327e895fceea6cb56a84cdd8f42321226ecf8"
+    },
+    "gnss/P199.tenv3": {
+      "bytes": 1562028,
+      "sha256": "ddda0923dfee0b45a0f34f2cc323d314e75e15c7f6aabe93b9e2deb59bb11463"
+    },
+    "gnss/P200.tenv3": {
+      "bytes": 1578960,
+      "sha256": "6f5ccdf53b402f53126ca17830b67558b826b9c15a7d8892a77890120398bfff"
+    },
+    "gnss/P264.tenv3": {
+      "bytes": 1602420,
+      "sha256": "d0c1be19d84ba2e131188549c0e16b90a22b9b4c99a49e7aa8a5fd450100ad5e"
+    },
+    "gnss/P265.tenv3": {
+      "bytes": 1553868,
+      "sha256": "8f1a5dceff9f1efdbcc95ee801fe176ae3b4e6229c266cadb87d69915b7a089d"
+    },
+    "gnss/PLSB.tenv3": {
+      "bytes": 1170756,
+      "sha256": "8c3214947112e6cebfedc90737b753b0916f74419b090f85fdbaf12b538ed50c"
+    },
+    "gnss/UCD1.tenv3": {
+      "bytes": 2087736,
+      "sha256": "f7fa1977fc9afdd01058016c0289d2894d4eebd7087c8ac4c0951241cc513c79"
+    },
+    "gnss/VCVL.tenv3": {
+      "bytes": 1059984,
+      "sha256": "790f33b1b1368c68084c1442399feb54709b01e3bac5923818aa97dc09d3ea5d"
+    },
+    "uavsar/SanAnd_23511_01_BC.dop": {
+      "bytes": 249413
+    },
+    "uavsar/SanAnd_23511_01_BC_s1_2x8.lkv": {
+      "bytes": 494980200
+    },
+    "uavsar/SanAnd_23511_01_BC_s1_2x8.llh": {
+      "bytes": 494980200
+    },
+    "uavsar/SanAnd_23511_01_BC_s2_2x8.lkv": {
+      "bytes": 467953200
+    },
+    "uavsar/SanAnd_23511_01_BC_s2_2x8.llh": {
+      "bytes": 467953200
+    },
+    "uavsar/SanAnd_23511_14068-001_14128-002_0092d_s01_L090HH_02.ann": {
+      "bytes": 29850,
+      "sha256": "ed2a87d6e5af8f7c76b80bea4b8dbbf6e9e8b10a7e3fdb8a02e276e02da813dd"
+    },
+    "uavsar/SanAnd_23511_14068-001_14128-002_0092d_s01_L090HH_02.cor.grd": {
+      "bytes": 908987836
+    },
+    "uavsar/SanAnd_23511_14068-001_14128-002_0092d_s01_L090HH_02.hgt.grd": {
+      "bytes": 908987836
+    },
+    "uavsar/SanAnd_23511_14068-001_14128-002_0092d_s01_L090HH_02.int.grd": {
+      "bytes": 1817975672
+    },
+    "uavsar/SanAnd_23511_14068-001_14128-002_0092d_s01_L090HH_02.int.kmz": {
+      "bytes": 133290009
+    },
+    "uavsar/SanAnd_23511_14068-001_14128-002_0092d_s01_L090HH_02.unw.grd": {
+      "bytes": 908987836
+    },
+    "uavsar/SanAnd_23511_14068_001_140529_L090HH_01_BC.ann": {
+      "bytes": 37376,
+      "sha256": "c45e5427cf0aa65a71eef77b2f8997f5797bf48cfc9f2f18e0d814539bdc4e9f"
+    }
+  },
+  "looks_on_ground_grid": 12,
+  "crop_bounds_deg": [
+    38.16,
+    38.71,
+    -122.43,
+    -121.72
+  ],
+  "dates": [
+    "2014-05-29T18:44:17Z",
+    "2014-08-29T17:41:49Z"
+  ],
+  "wavelength_m": 0.238403545,
+  "coherence_cutoff": 0.25,
+  "valid_fraction": 0.2893664683553544,
+  "shapes": [
+    824,
+    1064
+  ],
+  "los": "Positive away from radar, JPL aircraft-to-ground ENU",
+  "gnss": "Acquisition-day IGS20 daily solutions, gauge-free differences within the same valid component"
+}

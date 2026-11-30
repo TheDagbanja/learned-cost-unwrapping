@@ -1,0 +1,40 @@
+{
+  "event": "kumamoto",
+  "implementation": "snaphu-py 0.4.1",
+  "settings": {
+    "nlooks": 16.0,
+    "cost": "smooth",
+    "init": "mcf",
+    "ntiles": [
+      1,
+      1
+    ],
+    "mask": "valid wrapped phase and positive valid coherence"
+  },
+  "inputs": {
+    "wrapped": {
+      "path": "data/S1_data/S1AA_20160408T091355_20160420T091355_VVP012_INT80_G_ueF_3473/S1AA_20160408T091355_20160420T091355_VVP012_INT80_G_ueF_3473_wrapped_phase.tif",
+      "sha256": "f9007b0ef8c1ed5b4d87990447ebe24b484250b2d02284d6c6e4f0a788fc62fe"
+    },
+    "coherence": {
+      "path": "data/S1_data/S1AA_20160408T091355_20160420T091355_VVP012_INT80_G_ueF_3473/S1AA_20160408T091355_20160420T091355_VVP012_INT80_G_ueF_3473_corr.tif",
+      "sha256": "26a162fbb01c2083e34fcd05e87aae97396691ce3929130a5bdab7814c4c7935"
+    },
+    "learned_roi": {
+      "path": "outputs/kumamoto_big_learned_unw.tif",
+      "sha256": "c0eafa7723389f6141948de49039cf5eeea34fc314f408d463225fbcbff7cd57"
+    }
+  },
+  "window_origin_row_col": [
+    991,
+    45
+  ],
+  "shape": [
+    1996,
+    1996
+  ],
+  "valid_pixels": 3148304,
+  "positive_component_pixels": 2383411,
+  "max_wrapped_residual_rad": 0.00010624641270522224,
+  "solver_seconds": 299.34543342515826
+}

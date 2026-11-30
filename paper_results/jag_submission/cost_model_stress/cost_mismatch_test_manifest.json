@@ -1,0 +1,75 @@
+{
+  "checkpoint": "checkpoints/edge_dlpu_clean.pt",
+  "checkpoint_mtime_ns": 1781158561213654148,
+  "checkpoint_size": 383521311,
+  "data": {
+    "absolute_band": null,
+    "augment": {
+      "d4": true,
+      "enabled": true,
+      "noise_std": [
+        0.3,
+        2.5
+      ],
+      "patch_scale": 32.0,
+      "patchy": true,
+      "prob": 0.9,
+      "scale": [
+        0.4,
+        1.1
+      ]
+    },
+    "batch_size": 8,
+    "clamp_k": true,
+    "coherence_band": 2,
+    "drop_last": null,
+    "epoch_size": 30000,
+    "files": null,
+    "img_size": 256,
+    "input_grad": true,
+    "limit": null,
+    "num_workers": 4,
+    "pin_memory": null,
+    "return_labels": true,
+    "root": "./data",
+    "source": "dlpu",
+    "split": "test_real",
+    "synthetic": {
+      "coherence_mean": [
+        0.4,
+        0.95
+      ],
+      "difficulty": 0.5,
+      "img_size": 256,
+      "incidence_deg": 38.0,
+      "looks": 8,
+      "pixel_spacing_m": 90.0,
+      "wavelength_m": 0.0555
+    },
+    "val_size": 500,
+    "weight_reduce": "mean",
+    "wrapped_band": 1
+  },
+  "noise_looks": 8,
+  "protocol": 3,
+  "regimes": [
+    "homogeneous",
+    "heterogeneous",
+    "decorrelation_patches",
+    "mixed"
+  ],
+  "scene_stride": 1,
+  "seed": 42,
+  "severities": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "snaphu_cost": "smooth",
+  "snaphu_default_coherence_threshold": 0.363,
+  "snaphu_nlooks": 8.0,
+  "split": "test",
+  "wls_maxiter": 300,
+  "wls_rtol": 0.0001
+}

@@ -1,0 +1,219 @@
+{
+  "stations": 5,
+  "station_pairs": [
+    {
+      "run": "adapted42",
+      "method": "neutral_cost",
+      "n_station_pairs": 3,
+      "rmse_m": 0.06092588965294158,
+      "mae_m": 0.05744119910655141,
+      "half_fringe_frequency": 0.3333333333333333,
+      "cross_component": {
+        "n_station_pairs": 7,
+        "rmse_m": 0.05512901767038659,
+        "mae_m": 0.04159157756864718,
+        "half_fringe_frequency": 0.2857142857142857
+      }
+    },
+    {
+      "run": "adapted42",
+      "method": "neutral_probability",
+      "n_station_pairs": 3,
+      "rmse_m": 0.06092588965294158,
+      "mae_m": 0.05744119910655141,
+      "half_fringe_frequency": 0.3333333333333333,
+      "cross_component": {
+        "n_station_pairs": 7,
+        "rmse_m": 0.05512901767038659,
+        "mae_m": 0.04159157756864718,
+        "half_fringe_frequency": 0.2857142857142857
+      }
+    },
+    {
+      "run": "adapted42",
+      "method": "signed",
+      "n_station_pairs": 3,
+      "rmse_m": 0.06092588965294158,
+      "mae_m": 0.05744119910655141,
+      "half_fringe_frequency": 0.3333333333333333,
+      "cross_component": {
+        "n_station_pairs": 7,
+        "rmse_m": 0.05512901767038659,
+        "mae_m": 0.04159157756864718,
+        "half_fringe_frequency": 0.2857142857142857
+      }
+    },
+    {
+      "run": "adapted43",
+      "method": "neutral_cost",
+      "n_station_pairs": 3,
+      "rmse_m": 0.06092588965294158,
+      "mae_m": 0.05744119910655141,
+      "half_fringe_frequency": 0.3333333333333333,
+      "cross_component": {
+        "n_station_pairs": 7,
+        "rmse_m": 0.05512901767038659,
+        "mae_m": 0.04159157756864718,
+        "half_fringe_frequency": 0.2857142857142857
+      }
+    },
+    {
+      "run": "adapted43",
+      "method": "neutral_probability",
+      "n_station_pairs": 3,
+      "rmse_m": 0.06092588965294158,
+      "mae_m": 0.05744119910655141,
+      "half_fringe_frequency": 0.3333333333333333,
+      "cross_component": {
+        "n_station_pairs": 7,
+        "rmse_m": 0.05512901767038659,
+        "mae_m": 0.04159157756864718,
+        "half_fringe_frequency": 0.2857142857142857
+      }
+    },
+    {
+      "run": "adapted43",
+      "method": "signed",
+      "n_station_pairs": 3,
+      "rmse_m": 0.06092588965294158,
+      "mae_m": 0.05744119910655141,
+      "half_fringe_frequency": 0.3333333333333333,
+      "cross_component": {
+        "n_station_pairs": 7,
+        "rmse_m": 0.05512901767038659,
+        "mae_m": 0.04159157756864718,
+        "half_fringe_frequency": 0.2857142857142857
+      }
+    },
+    {
+      "run": "adapted44",
+      "method": "neutral_cost",
+      "n_station_pairs": 3,
+      "rmse_m": 0.06092588965294158,
+      "mae_m": 0.05744119910655141,
+      "half_fringe_frequency": 0.3333333333333333,
+      "cross_component": {
+        "n_station_pairs": 7,
+        "rmse_m": 0.05512901767038659,
+        "mae_m": 0.04159157756864718,
+        "half_fringe_frequency": 0.2857142857142857
+      }
+    },
+    {
+      "run": "adapted44",
+      "method": "neutral_probability",
+      "n_station_pairs": 3,
+      "rmse_m": 0.06092588965294158,
+      "mae_m": 0.05744119910655141,
+      "half_fringe_frequency": 0.3333333333333333,
+      "cross_component": {
+        "n_station_pairs": 7,
+        "rmse_m": 0.05512901767038659,
+        "mae_m": 0.04159157756864718,
+        "half_fringe_frequency": 0.2857142857142857
+      }
+    },
+    {
+      "run": "adapted44",
+      "method": "signed",
+      "n_station_pairs": 3,
+      "rmse_m": 0.06092588965294158,
+      "mae_m": 0.05744119910655141,
+      "half_fringe_frequency": 0.3333333333333333,
+      "cross_component": {
+        "n_station_pairs": 7,
+        "rmse_m": 0.05512901767038659,
+        "mae_m": 0.04159157756864718,
+        "half_fringe_frequency": 0.2857142857142857
+      }
+    },
+    {
+      "run": "baseline",
+      "method": "snaphu",
+      "n_station_pairs": 3,
+      "rmse_m": 0.06092588965294157,
+      "mae_m": 0.057441199106551405,
+      "half_fringe_frequency": 0.3333333333333333,
+      "cross_component": {
+        "n_station_pairs": 7,
+        "rmse_m": 0.055129027446137166,
+        "mae_m": 0.041591592042877844,
+        "half_fringe_frequency": 0.2857142857142857
+      }
+    },
+    {
+      "run": "baseline",
+      "method": "unit_mcf",
+      "n_station_pairs": 3,
+      "rmse_m": 0.06092588965294158,
+      "mae_m": 0.05744119910655141,
+      "half_fringe_frequency": 0.3333333333333333,
+      "cross_component": {
+        "n_station_pairs": 7,
+        "rmse_m": 0.05512901767038659,
+        "mae_m": 0.04159157756864718,
+        "half_fringe_frequency": 0.2857142857142857
+      }
+    },
+    {
+      "run": "frozen",
+      "method": "neutral_cost",
+      "n_station_pairs": 3,
+      "rmse_m": 0.06092588965294158,
+      "mae_m": 0.05744119910655141,
+      "half_fringe_frequency": 0.3333333333333333,
+      "cross_component": {
+        "n_station_pairs": 7,
+        "rmse_m": 0.05512901767038659,
+        "mae_m": 0.04159157756864718,
+        "half_fringe_frequency": 0.2857142857142857
+      }
+    },
+    {
+      "run": "frozen",
+      "method": "neutral_probability",
+      "n_station_pairs": 3,
+      "rmse_m": 0.06092588965294158,
+      "mae_m": 0.05744119910655141,
+      "half_fringe_frequency": 0.3333333333333333,
+      "cross_component": {
+        "n_station_pairs": 7,
+        "rmse_m": 0.07738547915904993,
+        "mae_m": 0.06633369115906342,
+        "half_fringe_frequency": 0.5714285714285714
+      }
+    },
+    {
+      "run": "frozen",
+      "method": "signed",
+      "n_station_pairs": 3,
+      "rmse_m": 0.06092588965294158,
+      "mae_m": 0.05744119910655141,
+      "half_fringe_frequency": 0.3333333333333333,
+      "cross_component": {
+        "n_station_pairs": 7,
+        "rmse_m": 0.07738547915904993,
+        "mae_m": 0.06633369115906342,
+        "half_fringe_frequency": 0.5714285714285714
+      }
+    }
+  ],
+  "station_disagreement": [
+    {
+      "run": "adapted42",
+      "n": 0
+    },
+    {
+      "run": "adapted43",
+      "n": 0
+    },
+    {
+      "run": "adapted44",
+      "n": 0
+    },
+    {
+      "run": "frozen",
+      "n": 1
+    }
+  ]
+}

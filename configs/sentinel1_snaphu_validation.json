@@ -1,0 +1,43 @@
+{
+  "cost": "smooth",
+  "nlooks": 16.0,
+  "init": "mcf",
+  "events": [
+    {
+      "id": "ridgecrest",
+      "name": "Ridgecrest",
+      "product": "data/S1_data/S1AA_20190704T135158_20190716T135159_VVP012_INT80_G_ueF_1138",
+      "learned": "outputs/ridgecrest_learned_unw.tif",
+      "denet": "outputs/ridgecrest_denet_unw.tif",
+      "stations": "results/gnss_validation_audit/ridgecrest_validated_stations.csv",
+      "expected_station_count": 20
+    },
+    {
+      "id": "amatrice",
+      "name": "Amatrice",
+      "product": "data/S1_data/S1AB_20160821T051116_20160827T051035_VVP006_INT80_G_ueF_C4BF",
+      "learned": "outputs/amatrice_learned_unw.tif",
+      "denet": "outputs/amatrice_denet_unw.tif",
+      "stations": "results/gnss_validation_audit/amatrice_validated_stations.csv",
+      "expected_station_count": 18
+    },
+    {
+      "id": "kumamoto",
+      "name": "Kumamoto",
+      "product": "data/S1_data/S1AA_20160408T091355_20160420T091355_VVP012_INT80_G_ueF_3473",
+      "learned": "outputs/kumamoto_big_learned_unw.tif",
+      "denet": "outputs/kumamoto_big_denet_unw.tif",
+      "fused": "outputs/kumamoto_big_combined_unw.tif",
+      "stations": "results/gnss_validation_audit/kumamoto_validated_stations.csv",
+      "expected_station_count": 41
+    },
+    {
+      "id": "gorkha",
+      "name": "Gorkha",
+      "product": "data/S1_data/S1AA_20150417T001920_20150429T001907_VVP012_INT80_G_ueF_EDE7",
+      "learned": "outputs/gorkha_learned_unw.tif",
+      "denet": "outputs/gorkha_denet_unw.tif",
+      "expected_station_count": 0
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "adapted",
+  "seed": 44,
+  "classes": 3,
+  "epochs": 25,
+  "source_sha256": "c09dbc6c4669ad04b8135253f4dcd02bd91f8e13970d17cf23111348fa7316bc",
+  "index_sha256": "b06fbc6b288fdb8857c54cf5c06eb6d92bc2821bf56cfbc36b9f2ba45037f5dd",
+  "limit": null,
+  "lr": 2e-05,
+  "amp": true,
+  "batch_size": 4,
+  "weight_decay": 0.05,
+  "checkpoint_rule": "fixed final epoch"
+}

@@ -1,0 +1,132 @@
+{
+  "case": "gulf",
+  "complete": true,
+  "preflight": false,
+  "diagnostic": false,
+  "data": "data/real/gulf_coast",
+  "checkpoints": {
+    "frozen": {
+      "path": "checkpoints/edge_dlpu_clean.pt",
+      "sha256": "c09dbc6c4669ad04b8135253f4dcd02bd91f8e13970d17cf23111348fa7316bc"
+    },
+    "adapted42": {
+      "path": "results/lbdlpu/adapted3_seed42/final.pt",
+      "sha256": "72590ebb5afe9bb7b36853fab35cdaa72e1fdb05f332fd21c649a609371435d5",
+      "training": {
+        "kind": "adapted",
+        "seed": 42,
+        "classes": 3,
+        "epochs": 25,
+        "source_sha256": "c09dbc6c4669ad04b8135253f4dcd02bd91f8e13970d17cf23111348fa7316bc",
+        "index_sha256": "b06fbc6b288fdb8857c54cf5c06eb6d92bc2821bf56cfbc36b9f2ba45037f5dd",
+        "limit": null,
+        "lr": 2e-05,
+        "amp": true,
+        "batch_size": 4,
+        "weight_decay": 0.05,
+        "checkpoint_rule": "fixed final epoch"
+      }
+    },
+    "adapted43": {
+      "path": "results/lbdlpu/adapted3_seed43/final.pt",
+      "sha256": "043317844205945091b4cfcfb3f29b8b537b5d8d8054a9a40ea7dc9e9eefe06d",
+      "training": {
+        "kind": "adapted",
+        "seed": 43,
+        "classes": 3,
+        "epochs": 25,
+        "source_sha256": "c09dbc6c4669ad04b8135253f4dcd02bd91f8e13970d17cf23111348fa7316bc",
+        "index_sha256": "b06fbc6b288fdb8857c54cf5c06eb6d92bc2821bf56cfbc36b9f2ba45037f5dd",
+        "limit": null,
+        "lr": 2e-05,
+        "amp": true,
+        "batch_size": 4,
+        "weight_decay": 0.05,
+        "checkpoint_rule": "fixed final epoch"
+      }
+    },
+    "adapted44": {
+      "path": "results/lbdlpu/adapted3_seed44/final.pt",
+      "sha256": "9d034526510fff52b1c2756532ccf91e112f4f749cc0c8f47e0cf4b9f064304f",
+      "training": {
+        "kind": "adapted",
+        "seed": 44,
+        "classes": 3,
+        "epochs": 25,
+        "source_sha256": "c09dbc6c4669ad04b8135253f4dcd02bd91f8e13970d17cf23111348fa7316bc",
+        "index_sha256": "b06fbc6b288fdb8857c54cf5c06eb6d92bc2821bf56cfbc36b9f2ba45037f5dd",
+        "limit": null,
+        "lr": 2e-05,
+        "amp": true,
+        "batch_size": 4,
+        "weight_decay": 0.05,
+        "checkpoint_rule": "fixed final epoch"
+      }
+    }
+  },
+  "cost_scale": 1000,
+  "device": "cuda",
+  "batch_size": 4,
+  "torch": "2.5.1+cu124",
+  "numpy": "2.0.2",
+  "snaphu": {
+    "cost": "smooth",
+    "looks": 1.0,
+    "included": true,
+    "init": "mcf"
+  },
+  "inputs": {
+    "uavsar/gulfco_00702_12053_004_120702_L090HH_01_BU.ann": {
+      "bytes": 25315,
+      "sha256": "555ede72d563685b399d37ab0c346ba1d8b3b637ee8fdba1dffa86f4c827e960"
+    },
+    "uavsar/gulfco_00702_12053_004_120702_L090HH_01_BU_s1_1x1.slc": {
+      "bytes": 7864164000
+    },
+    "uavsar/gulfco_00702_12115_000_121026_L090HH_01_BU.ann": {
+      "bytes": 25315,
+      "sha256": "8b36429ec8fa7d0256640e7a2b6abea4ed13de237e5b6ae8d817d97bbc1cce0a"
+    },
+    "uavsar/gulfco_00702_12115_000_121026_L090HH_01_BU_s1_1x1.slc": {
+      "bytes": 7864164000
+    },
+    "uavsar/gulfco_00702_13052_008_130402_L090HH_01_BU.ann": {
+      "bytes": 25336,
+      "sha256": "8d8c4601c6ddfd40e34cece989189a15f849a7037ad5de577d0d119005e29cf8"
+    },
+    "uavsar/gulfco_00702_13052_008_130402_L090HH_01_BU_s1_1x1.slc": {
+      "bytes": 7864164000
+    }
+  },
+  "looks_azimuth_range": [
+    16,
+    6
+  ],
+  "slab_shape": [
+    256,
+    256
+  ],
+  "tile_count": 16,
+  "pairs": [
+    [
+      "12053_004_120702",
+      "12115_000_121026"
+    ],
+    [
+      "12115_000_121026",
+      "13052_008_130402"
+    ],
+    [
+      "12053_004_120702",
+      "13052_008_130402"
+    ]
+  ],
+  "injection_pair_index": 1,
+  "fringe_cutoffs_rad_px": [
+    0.35517042875289917,
+    0.4014463722705841
+  ],
+  "coherence_cutoff": 0.3,
+  "minimum_valid_fraction": 0.1,
+  "flattening": "Input BU stack. No additional DEM or flat-earth correction applied."
+}

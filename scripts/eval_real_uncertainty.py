@@ -9,7 +9,7 @@ is the highest-entropy quintile.
 
 Inputs are declared in a JSON manifest; see
 ``configs/real_uncertainty_events.json``.  All rasters are reprojected onto the
-uncertainty raster grid before comparison, so full-scene SNAPHU products and
+uncertainty raster grid before comparison, so full-scene HyP3 products and
 cropped learned/DENet products can be mixed without index assumptions.
 """
 
@@ -30,6 +30,7 @@ import numpy as np
 
 from scripts.gps_validate import (
     LAMBDA_C_BAND,
+    gps_phase_from_enu,
     load_offsets,
     sample_at,
     sample_patch_mean,
@@ -145,35 +146,29 @@ def _gps_metrics(event: dict) -> dict:
     with ExitStack() as stack:
         src_theta = stack.enter_context(rasterio.open(_find(product, "_lv_theta")))
         src_phi = stack.enter_context(rasterio.open(_find(product, "_lv_phi")))
-        src_snaphu = stack.enter_context(rasterio.open(_find(product, "_unw_phase")))
         src_coherence = stack.enter_context(rasterio.open(_find(product, "_corr")))
         src_ours = stack.enter_context(rasterio.open(str(event["ours"])))
         src_uncertainty = stack.enter_context(rasterio.open(str(event["uncertainty"])))
 
         records = []
-        factor = 4.0 * np.pi / float(event.get("wavelength", LAMBDA_C_BAND))
+        wavelength = float(event.get("wavelength", LAMBDA_C_BAND))
         patch_win = int(event.get("patch_win", 2))
         for station in load_offsets(gps_paths):
             lon, lat = station["lon"], station["lat"]
             theta = sample_at(src_theta, lon, lat)
             phi = sample_at(src_phi, lon, lat)
-            snaphu = sample_at(src_snaphu, lon, lat)
             ours = sample_at(src_ours, lon, lat)
             entropy = sample_patch_mean(src_uncertainty, lon, lat, win=patch_win)
             coherence = sample_patch_mean(src_coherence, lon, lat, win=patch_win)
-            values = (theta, phi, snaphu, ours, entropy, coherence)
+            values = (theta, phi, ours, entropy, coherence)
             if any(value is None or not np.isfinite(value) for value in values):
                 continue
-            if theta == 0 or snaphu == 0 or ours == 0:
+            gps = gps_phase_from_enu(station, theta, phi, wavelength)
+            if not np.isfinite(gps):
                 continue
-            le = np.cos(theta) * np.cos(phi)
-            ln = np.cos(theta) * np.sin(phi)
-            lu = np.sin(theta)
-            los = station["de"] * le + station["dn"] * ln + station["du"] * lu
             records.append({
                 "station": station["station"],
-                "gps": -factor * los,
-                "snaphu": snaphu,
+                "gps": gps,
                 "ours": ours,
                 "entropy": entropy,
                 "coherence": coherence,
@@ -184,11 +179,8 @@ def _gps_metrics(event: dict) -> dict:
     if len(records) < 3:
         raise ValueError(f"{event['name']}: fewer than three gated GPS stations")
     gps = np.asarray([row["gps"] for row in records], dtype=np.float64)
-    snaphu = np.asarray([row["snaphu"] for row in records], dtype=np.float64)
     ours = np.asarray([row["ours"] for row in records], dtype=np.float64)
     entropy = np.asarray([row["entropy"] for row in records], dtype=np.float64)
-    if np.corrcoef(snaphu, gps)[0, 1] < 0:
-        gps = -gps
     residual = ours - gps
     residual -= residual.mean()
     absolute_residual = np.abs(residual)
@@ -209,7 +201,11 @@ def _gps_metrics(event: dict) -> dict:
 def _resolve_solvers(event: dict) -> dict[str, str]:
     solvers = {}
     for name, path in event["solvers"].items():
-        solvers[name] = _find(str(event["product"]), "_unw_phase") if path == "auto:snaphu" else str(path)
+        if path in ("auto:hyp3_gamma", "auto:snaphu"):
+            name, path = "hyp3_gamma", _find(str(event["product"]), "_unw_phase")
+        if name in solvers:
+            raise ValueError(f"{event['name']}: duplicate solver {name!r}")
+        solvers[name] = str(path)
     return solvers
 
 
@@ -307,10 +303,10 @@ def main() -> None:
     except (OSError, subprocess.CalledProcessError):
         git_commit = None
     payload = {
-        "protocol_version": 1,
+        "protocol_version": 2,
         "definitions": {
             "cycle_disagreement": "any declared solver differs from the first by a nonzero integer cycle after median global-offset alignment",
-            "gps_rank_endpoint": "Spearman correlation between 5x5 mean entropy and absolute reference-aligned LOS residual",
+            "gps_rank_endpoint": "Spearman correlation between 5x5 mean entropy and absolute reference-aligned LOS residual using the documented HyP3 phase sign",
             "gps_tail": "highest-residual 20% of gated stations",
             "review": "exact highest-entropy fraction, with stable tie handling",
             "calibration_claim": "ranking only; no real-domain probability calibration",

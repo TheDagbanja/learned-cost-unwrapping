@@ -1,0 +1,311 @@
+{
+  "primary_cell": "L:dense",
+  "cells": {
+    "C:dense": {
+      "fields": 333,
+      "L_minus_C_training_interaction_pp": 0.2360873752170139,
+      "by_seed_pp": [
+        0.21095390434379693,
+        0.23962943045584648,
+        0.2576787908513983
+      ],
+      "paired_field_ci95_pp": [
+        0.10837803135166417,
+        0.38275759738009485
+      ],
+      "cells": {
+        "C:higher": {
+          "benefit_pp_by_seed": [
+            0.7197428751994182,
+            0.7164253486885322,
+            0.6056685347456832
+          ],
+          "signed_mean_slip_pct": 0.11290587462462463,
+          "cost_averaged_mean_slip_pct": 0.7935181275025025
+        },
+        "C:lower": {
+          "benefit_pp_by_seed": [
+            0.9467185080588401,
+            0.945458397850976,
+            0.9512136648367117
+          ],
+          "signed_mean_slip_pct": 0.17939539881678554,
+          "cost_averaged_mean_slip_pct": 1.1271922557322949
+        },
+        "L:higher": {
+          "benefit_pp_by_seed": [
+            0.6528974653364302,
+            0.6511333110454204,
+            0.6502168672578829
+          ],
+          "signed_mean_slip_pct": 0.26542503196555933,
+          "cost_averaged_mean_slip_pct": 0.9168409131788038
+        },
+        "L:lower": {
+          "benefit_pp_by_seed": [
+            1.435471726609422,
+            1.4900092964057807,
+            1.4220229140273086
+          ],
+          "signed_mean_slip_pct": 0.4382250903246997,
+          "cost_averaged_mean_slip_pct": 1.88739306933887
+        }
+      }
+    },
+    "L:dense": {
+      "fields": 333,
+      "L_minus_C_training_interaction_pp": -0.07993604566480544,
+      "by_seed_pp": [
+        -0.08045460010792042,
+        -0.07948316969313063,
+        -0.07987036719336524
+      ],
+      "paired_field_ci95_pp": [
+        -0.19519221675288567,
+        -0.019583258184942758
+      ],
+      "cells": {
+        "C:higher": {
+          "benefit_pp_by_seed": [
+            0.09266621357685811,
+            0.0928907423048048,
+            0.09909048452749625
+          ],
+          "signed_mean_slip_pct": 0.04550754367648899,
+          "cost_averaged_mean_slip_pct": 0.14039002381287538
+        },
+        "C:lower": {
+          "benefit_pp_by_seed": [
+            0.1330126513231982,
+            0.13002962679476351,
+            0.12455845738316441
+          ],
+          "signed_mean_slip_pct": 0.09824124661771147,
+          "cost_averaged_mean_slip_pct": 0.2274414917847535
+        },
+        "L:higher": {
+          "benefit_pp_by_seed": [
+            0.013531292522991742,
+            0.013540456960867118,
+            0.013114310599662162
+          ],
+          "signed_mean_slip_pct": 0.01068115234375,
+          "cost_averaged_mean_slip_pct": 0.024076505704923673
+        },
+        "L:lower": {
+          "benefit_pp_by_seed": [
+            0.051238372161223726,
+            0.05041357275243994,
+            0.05079389692426802
+          ],
+          "signed_mean_slip_pct": 0.03712819264577077,
+          "cost_averaged_mean_slip_pct": 0.08794347325841467
+        }
+      }
+    },
+    "C:mixed": {
+      "fields": 333,
+      "L_minus_C_training_interaction_pp": -0.007768388505693192,
+      "by_seed_pp": [
+        -0.007292601439329955,
+        -0.008257158525713213,
+        -0.007755405552036411
+      ],
+      "paired_field_ci95_pp": [
+        -0.020126728443531416,
+        0.0036998172183413825
+      ],
+      "cells": {
+        "C:higher": {
+          "benefit_pp_by_seed": [
+            0.02481271554757883,
+            0.02496392877252252,
+            0.02532592406859985
+          ],
+          "signed_mean_slip_pct": 0.012967679593656157,
+          "cost_averaged_mean_slip_pct": 0.03800186905655655
+        },
+        "C:lower": {
+          "benefit_pp_by_seed": [
+            0.07367749829908032,
+            0.07286644554710961,
+            0.07310930315080706
+          ],
+          "signed_mean_slip_pct": 0.027140482767924176,
+          "cost_averaged_mean_slip_pct": 0.10035823176692317
+        },
+        "L:higher": {
+          "benefit_pp_by_seed": [
+            0.02104613158079955,
+            0.02083076729072823,
+            0.02118818036786787
+          ],
+          "signed_mean_slip_pct": 0.02616599754050926,
+          "cost_averaged_mean_slip_pct": 0.0471876906203078
+        },
+        "L:lower": {
+          "benefit_pp_by_seed": [
+            0.0628588793871997,
+            0.06048528997747748,
+            0.061736235747466214
+          ],
+          "signed_mean_slip_pct": 0.04669586578766266,
+          "cost_averaged_mean_slip_pct": 0.10838933415837713
+        }
+      }
+    },
+    "L:mixed": {
+      "fields": 333,
+      "L_minus_C_training_interaction_pp": -0.001650362520723849,
+      "by_seed_pp": [
+        -0.0017549898531343843,
+        -0.0015075500304992493,
+        -0.001688547678537913
+      ],
+      "paired_field_ci95_pp": [
+        -0.001889420701218797,
+        -0.001409032323338964
+      ],
+      "cells": {
+        "C:higher": {
+          "benefit_pp_by_seed": [
+            6.415106512762763e-05,
+            6.415106512762763e-05,
+            6.415106512762763e-05
+          ],
+          "signed_mean_slip_pct": 4.582218937687688e-06,
+          "cost_averaged_mean_slip_pct": 6.873328406531532e-05
+        },
+        "C:lower": {
+          "benefit_pp_by_seed": [
+            0.021957993149399398,
+            0.021412709095814563,
+            0.021389798001126125
+          ],
+          "signed_mean_slip_pct": 0.012782863429836085,
+          "cost_averaged_mean_slip_pct": 0.03436969684528278
+        },
+        "L:higher": {
+          "benefit_pp_by_seed": [
+            7.3315503003003e-05,
+            7.3315503003003e-05,
+            7.3315503003003e-05
+          ],
+          "signed_mean_slip_pct": 4.582218937687688e-06,
+          "cost_averaged_mean_slip_pct": 7.789772194069069e-05
+        },
+        "L:lower": {
+          "benefit_pp_by_seed": [
+            0.018438849005255255,
+            0.01838844459694069,
+            0.018003538206174924
+          ],
+          "signed_mean_slip_pct": 0.010905681071696698,
+          "cost_averaged_mean_slip_pct": 0.029182625007820324
+        }
+      }
+    },
+    "C:smooth": {
+      "fields": 334,
+      "L_minus_C_training_interaction_pp": -0.0020718146227077096,
+      "by_seed_pp": [
+        -0.002119783869760479,
+        -0.001950749380145958,
+        -0.0021449106182166917
+      ],
+      "paired_field_ci95_pp": [
+        -0.00328322846494511,
+        -0.0012098339027511395
+      ],
+      "cells": {
+        "C:higher": {
+          "benefit_pp_by_seed": [
+            0.0016446598989520958,
+            0.0016309543997941617,
+            0.001635522899513473
+          ],
+          "signed_mean_slip_pct": 0.0007583709534056886,
+          "cost_averaged_mean_slip_pct": 0.0023954166861589322
+        },
+        "C:lower": {
+          "benefit_pp_by_seed": [
+            0.02398005502666542,
+            0.02348665705697979,
+            0.0234912255566991
+          ],
+          "signed_mean_slip_pct": 0.01319839568909057,
+          "cost_averaged_mean_slip_pct": 0.03685104156920534
+        },
+        "L:higher": {
+          "benefit_pp_by_seed": [
+            0.0012289264244947605,
+            0.001224357924775449,
+            0.001210652425617515
+          ],
+          "signed_mean_slip_pct": 0.001528924572729541,
+          "cost_averaged_mean_slip_pct": 0.002750236831025449
+        },
+        "L:lower": {
+          "benefit_pp_by_seed": [
+            0.020156220761601798,
+            0.019991754771706588,
+            0.019626274794161677
+          ],
+          "signed_mean_slip_pct": 0.013259309018681388,
+          "cost_averaged_mean_slip_pct": 0.03318405912783807
+        }
+      }
+    },
+    "L:smooth": {
+      "fields": 334,
+      "L_minus_C_training_interaction_pp": -0.0013484688338167414,
+      "by_seed_pp": [
+        -0.0014276561622848054,
+        -0.0011535461791261227,
+        -0.0014642041600392965
+      ],
+      "paired_field_ci95_pp": [
+        -0.0015601426541448353,
+        -0.001134510763628992
+      ],
+      "cells": {
+        "C:higher": {
+          "benefit_pp_by_seed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "signed_mean_slip_pct": 0.0,
+          "cost_averaged_mean_slip_pct": 0.0
+        },
+        "C:lower": {
+          "benefit_pp_by_seed": [
+            0.02014251526244386,
+            0.019525767800336827,
+            0.019845562780688622
+          ],
+          "signed_mean_slip_pct": 0.01204256526010479,
+          "cost_averaged_mean_slip_pct": 0.03188051387459456
+        },
+        "L:higher": {
+          "benefit_pp_by_seed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "signed_mean_slip_pct": 0.0,
+          "cost_averaged_mean_slip_pct": 0.0
+        },
+        "L:lower": {
+          "benefit_pp_by_seed": [
+            0.017287202937874252,
+            0.01721867544208458,
+            0.01691715446061003
+          ],
+          "signed_mean_slip_pct": 0.010355266030439122,
+          "cost_averaged_mean_slip_pct": 0.02749627697729541
+        }
+      }
+    }
+  }
+}

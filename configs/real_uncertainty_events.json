@@ -1,5 +1,5 @@
 {
-  "protocol_version": 1,
+  "protocol_version": 2,
   "events": [
     {
       "name": "Ridgecrest",
@@ -8,7 +8,7 @@
       "uncertainty": "outputs/ridgecrest_uncertainty.tif",
       "solvers": {
         "ours": "outputs/ridgecrest_learned_unw.tif",
-        "snaphu": "auto:snaphu",
+        "hyp3_gamma": "auto:hyp3_gamma",
         "denet": "outputs/ridgecrest_denet_unw.tif"
       },
       "gps": [
@@ -25,7 +25,7 @@
       "uncertainty": "outputs/amatrice_uncertainty.tif",
       "solvers": {
         "ours": "outputs/amatrice_learned_unw.tif",
-        "snaphu": "auto:snaphu",
+        "hyp3_gamma": "auto:hyp3_gamma",
         "denet": "outputs/amatrice_denet_unw.tif"
       },
       "gps": [
@@ -41,7 +41,7 @@
       "uncertainty": "outputs/gorkha_uncertainty.tif",
       "solvers": {
         "ours": "outputs/gorkha_learned_unw.tif",
-        "snaphu": "auto:snaphu",
+        "hyp3_gamma": "auto:hyp3_gamma",
         "denet": "outputs/gorkha_denet_unw.tif"
       },
       "gps": [],
@@ -55,7 +55,7 @@
       "uncertainty": "outputs/kumamoto_big_uncertainty.tif",
       "solvers": {
         "ours": "outputs/kumamoto_big_learned_unw.tif",
-        "snaphu": "auto:snaphu",
+        "hyp3_gamma": "auto:hyp3_gamma",
         "denet": "outputs/kumamoto_big_denet_unw.tif"
       },
       "gps": [

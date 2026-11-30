@@ -1,10 +1,8 @@
-"""GPS validation of the Ridgecrest unwrapping: ours vs SNAPHU vs GPS LOS.
+"""Compare unwrapped phase rasters with independent GNSS LOS offsets.
 
-Both unwrappers operate on the SAME wrapped phase, so they differ only by integer
-2pi cycles (~0 far-field, +/-cycles near the rupture). Independent GPS coseismic
-offsets, projected to line-of-sight, test WHICH method got the near-fault cycles
-right -- the experiment that can turn "matches SNAPHU" into "beats SNAPHU on real
-data".
+The default reference is the full-scene HyP3 GAMMA MCF product. A separately
+computed reference raster can be passed explicitly with --reference NAME=PATH.
+The GNSS phase sign comes from the product convention.
 
 GPS CSV columns (meters, WGS84):  station,lon,lat,de,dn,du[,se,sn,su]
 The offsets must span the interferogram (2019-07-04 13:51 -> 2019-07-16), i.e. the
@@ -23,6 +21,7 @@ import argparse
 import csv
 import glob
 import os
+from contextlib import ExitStack
 
 import numpy as np
 
@@ -31,14 +30,14 @@ import numpy as np
 #   ALOS-2 / NISAR L     0.2384   (1257.5 MHz)
 #   ALOS-1 PALSAR L      0.2360
 LAMBDA_C_BAND = 0.055465763
-LAMBDA = LAMBDA_C_BAND                       # overridden by --wavelength in main()
-FOUR_PI_OVER_LAMBDA = 4.0 * np.pi / LAMBDA
 
 
 def _find(d, tag):
     h = glob.glob(os.path.join(d, f"*{tag}.tif"))
     if not h:
         raise FileNotFoundError(f"no *{tag}.tif in {d!r}")
+    if len(h) != 1:
+        raise ValueError(f"multiple *{tag}.tif files in {d!r}")
     return h[0]
 
 
@@ -83,16 +82,24 @@ def load_offsets(paths):
     return list(total.values())
 
 
-def sample_at(src, lon, lat):
-    """Sample raster band-1 at a WGS84 lon/lat (reproject to the raster CRS)."""
-    import rasterio
+def _raster_index(src, lon, lat):
     from rasterio.warp import transform as warp_transform
 
     xs, ys = warp_transform("EPSG:4326", src.crs, [lon], [lat])
     row, col = src.index(xs[0], ys[0])
     if not (0 <= row < src.height and 0 <= col < src.width):
         return None
-    return float(src.read(1)[row, col])
+    return row, col
+
+
+def sample_at(src, lon, lat):
+    """Sample a valid raster cell at a WGS84 longitude and latitude."""
+    index = _raster_index(src, lon, lat)
+    if index is None:
+        return None
+    row, col = index
+    value = src.read(1, window=((row, row + 1), (col, col + 1)), masked=True)[0, 0]
+    return float(value) if not np.ma.is_masked(value) and np.isfinite(value) else None
 
 
 def sample_patch_mean(src, lon, lat, win=2):
@@ -102,17 +109,29 @@ def sample_patch_mean(src, lon, lat, win=2):
     decorrelation is better described by a small neighbourhood mean. Returns None
     if the centre falls outside the raster.
     """
-    import rasterio
-    from rasterio.warp import transform as warp_transform
-
-    xs, ys = warp_transform("EPSG:4326", src.crs, [lon], [lat])
-    row, col = src.index(xs[0], ys[0])
-    if not (0 <= row < src.height and 0 <= col < src.width):
+    index = _raster_index(src, lon, lat)
+    if index is None:
         return None
+    row, col = index
     r0, r1 = max(row - win, 0), min(row + win + 1, src.height)
     c0, c1 = max(col - win, 0), min(col + win + 1, src.width)
-    patch = src.read(1, window=((r0, r1), (c0, c1))).astype(np.float64)
-    return float(patch.mean())
+    patch = src.read(1, window=((r0, r1), (c0, c1)), masked=True).astype(np.float64)
+    patch = np.ma.masked_invalid(patch)
+    return float(patch.mean()) if patch.count() else None
+
+
+def gps_phase_from_enu(station, theta, phi, wavelength=LAMBDA_C_BAND):
+    """Project ENU offsets to HyP3 phase, with motion toward the sensor negative."""
+    look = np.array([np.cos(theta) * np.cos(phi), np.cos(theta) * np.sin(phi), np.sin(theta)])
+    displacement = np.array([station["de"], station["dn"], station["du"]])
+    return float((-4.0 * np.pi / wavelength) * (displacement @ look))
+
+
+def _named_raster(value):
+    name, separator, path = value.partition("=")
+    if not name or not separator or not path or name.lower() in {"gps", "station", "coherence"}:
+        raise argparse.ArgumentTypeError("expected NAME=PATH with an unreserved method name")
+    return name, path
 
 
 def main():
@@ -121,9 +140,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--product", required=True, help="HyP3 product dir")
     ap.add_argument("--ours", default=None, help="our unwrapped GeoTIFF (shorthand for --method ours=PATH)")
-    ap.add_argument("--method", action="append", default=[], metavar="NAME=PATH",
+    ap.add_argument("--method", action="append", default=[], type=_named_raster, metavar="NAME=PATH",
                     help="additional unwrapped GeoTIFF to score, repeatable "
                          "(e.g. --method phasenet2=outputs/rc_phasenet2.tif)")
+    ap.add_argument("--reference", type=_named_raster, metavar="NAME=PATH",
+                    help="independently generated reference raster; default is bundled HyP3 GAMMA")
     ap.add_argument("--gps", required=True, nargs="+",
                     help="one or more offset files (summed); NGL .txt or CSV. "
                          "Pass both Ridgecrest events to get the cumulative offset.")
@@ -139,64 +160,54 @@ def main():
     ap.add_argument("--coh-win", type=int, default=2,
                     help="half-width of the coherence patch (default 2 -> 5x5).")
     args = ap.parse_args()
-    global LAMBDA, FOUR_PI_OVER_LAMBDA
-    LAMBDA = float(args.wavelength)
-    FOUR_PI_OVER_LAMBDA = 4.0 * np.pi / LAMBDA
+    if not np.isfinite(args.wavelength) or args.wavelength <= 0:
+        ap.error("--wavelength must be finite and positive")
+    if not 0 <= args.min_coherence <= 1 or args.coh_win < 0:
+        ap.error("coherence must be in [0, 1] and the patch half-width must be nonnegative")
 
     methods = {}
     if args.ours:
         methods["ours"] = args.ours
-    for spec in args.method:
-        if "=" not in spec:
-            raise SystemExit(f"--method expects NAME=PATH, got {spec!r}")
-        name, path = spec.split("=", 1)
+    for name, path in args.method:
+        if name in methods:
+            ap.error(f"duplicate method {name!r}")
         methods[name] = path
     if not methods:
         raise SystemExit("Give at least one --ours or --method NAME=PATH.")
 
-    snaphu_f = _find(args.product, "_unw_phase")
+    reference_name, reference_path = args.reference or ("hyp3_gamma", _find(args.product, "_unw_phase"))
+    if reference_name in methods:
+        ap.error(f"reference name {reference_name!r} duplicates a method")
+    methods = {reference_name: reference_path, **methods}
     theta_f = _find(args.product, "_lv_theta")
     phi_f = _find(args.product, "_lv_phi")
     corr_f = _find(args.product, "_corr")
 
     gps = load_offsets(args.gps)
-    print(f"loaded {len(gps)} stations from {len(args.gps)} offset file(s) "
-          f"({'summed cumulative' if len(args.gps) > 1 else 'single event'})")
-    src_s = rasterio.open(snaphu_f)
-    src_t = rasterio.open(theta_f)
-    src_p = rasterio.open(phi_f)
-    src_c = rasterio.open(corr_f)
-    srcs = {n: rasterio.open(p) for n, p in methods.items()}
-
+    print(f"loaded {len(gps)} stations from {len(args.gps)} offset file(s)")
     recs = []
-    for g in gps:
-        th = sample_at(src_t, g["lon"], g["lat"])
-        ph = sample_at(src_p, g["lon"], g["lat"])
-        sn = sample_at(src_s, g["lon"], g["lat"])
-        if None in (th, ph, sn) or th == 0 or sn == 0:
-            continue                                    # outside scene / nodata
-        # LOS unit vector toward sensor; d_los>0 = toward sensor
-        le, ln, lu = np.cos(th) * np.cos(ph), np.cos(th) * np.sin(ph), np.sin(th)
-        d_los = g["de"] * le + g["dn"] * ln + g["du"] * lu
-        gps_phase = -FOUR_PI_OVER_LAMBDA * d_los        # README sign: toward sensor -> -phase
-        coh = sample_patch_mean(src_c, g["lon"], g["lat"], win=args.coh_win)
-        rec = dict(station=g["station"], gps=gps_phase, snaphu=sn,
-                   coh=(coh if coh is not None else np.nan))
-        for n, sr in srcs.items():
-            v = sample_at(sr, g["lon"], g["lat"])
-            rec[n] = v if (v is not None and v != 0) else np.nan
-        recs.append(rec)
+    with ExitStack() as stack:
+        src_t, src_p, src_c = [
+            stack.enter_context(rasterio.open(path)) for path in (theta_f, phi_f, corr_f)
+        ]
+        srcs = {name: stack.enter_context(rasterio.open(path)) for name, path in methods.items()}
+        for station in gps:
+            lon, lat = station["lon"], station["lat"]
+            th, ph = (sample_at(src, lon, lat) for src in (src_t, src_p))
+            if th is None or ph is None or not all(np.isfinite(station[key]) for key in ("de", "dn", "du")):
+                continue
+            phases = {name: sample_at(src, lon, lat) for name, src in srcs.items()}
+            if phases[reference_name] is None:
+                continue
+            recs.append(dict(station=station["station"], lon=lon, lat=lat,
+                             gps=gps_phase_from_enu(station, th, ph, args.wavelength),
+                             coherence=sample_patch_mean(src_c, lon, lat, win=args.coh_win),
+                             phases=phases))
 
     if not recs:
         raise SystemExit("No GPS stations fell within the scene/coverage.")
     gps_p = np.array([r["gps"] for r in recs])
-    sn_p = np.array([r["snaphu"] for r in recs])
-
-    # self-calibrate the sign convention using SNAPHU (the trusted baseline):
-    # SNAPHU must correlate POSITIVELY with GPS LOS phase; flip if not.
-    if np.corrcoef(sn_p, gps_p)[0, 1] < 0:
-        gps_p = -gps_p
-        print("note: flipped GPS phase sign to match SNAPHU convention.")
+    phase = {name: np.array([r["phases"][name] for r in recs], dtype=float) for name in methods}
 
     def resid_rmse(pred, gt, m):
         d = pred[m] - gt[m]
@@ -205,24 +216,19 @@ def main():
 
     n_all = len(recs)
     m_all = np.ones(n_all, bool)
-    cm = LAMBDA / (4 * np.pi) * 100                     # rad -> cm
+    cm = args.wavelength / (4 * np.pi) * 100
 
     print()
     print(f"=== GPS validation ({n_all} stations in scene) ===")
-    # Fair head-to-head: every method (and SNAPHU) on the SAME stations, i.e. the
-    # intersection of all method ROIs. SNAPHU alone also gets a whole-scene row,
-    # clearly labelled, since it is the only method covering the full scene.
-    common = np.ones(n_all, bool)
-    for n in methods:
-        common &= np.isfinite(np.array([r[n] for r in recs]))
+    common = np.logical_and.reduce([np.isfinite(value) for value in phase.values()])
 
     # Coherence gate: drop stations at decorrelated/aliased pixels a priori and
     # identically for every method, so the comparison is not decided by pixels
     # where the wrapped phase does not determine the answer (paper Sec. IV-C).
     if args.min_coherence > 0:
-        coh_arr = np.array([r["coh"] for r in recs])
+        coh_arr = np.array([r["coherence"] for r in recs], dtype=float)
         keep = np.isfinite(coh_arr) & (coh_arr >= args.min_coherence)
-        dropped = [(r["station"], r["coh"]) for r, k in zip(recs, common & ~keep) if k]
+        dropped = [(r["station"], value) for r, value, k in zip(recs, coh_arr, common & ~keep) if k]
         common &= keep
         print(f"  coherence gate (>= {args.min_coherence:.2f}, {2*args.coh_win+1}x"
               f"{2*args.coh_win+1} patch): dropped {len(dropped)} common station(s)"
@@ -231,44 +237,42 @@ def main():
     print(f"{'method':16s}{'n':>4}{'RMSE (rad)':>12}{'RMSE (cm)':>11}")
     rows = []
     if common.sum() >= 3:
-        rows.append(("SNAPHU", int(common.sum()), resid_rmse(sn_p, gps_p, common)))
-        for n in methods:
-            v = np.array([r[n] for r in recs])
-            rows.append((n, int(common.sum()), resid_rmse(v, gps_p, common)))
+        for name, values in phase.items():
+            rows.append((name, int(common.sum()), resid_rmse(values, gps_p, common)))
         for n, k, r in sorted(rows, key=lambda x: x[2]):
             print(f"{n:16s}{k:>4}{r:>12.3f}{r*cm:>11.1f}")
     else:
         print(f"  only {int(common.sum())} stations common to all methods -- "
               f"pass fewer --method args or a larger ROI")
-    r_all = resid_rmse(sn_p, gps_p, m_all)
+    r_all = resid_rmse(phase[reference_name], gps_p, m_all)
     print()
-    print(f"  reference: SNAPHU over all {n_all} in-scene stations "
+    print(f"  reference: {reference_name} over all {n_all} in-scene stations "
           f"{r_all:.3f} rad ({r_all*cm:.1f} cm)  [NOT comparable to the table: "
           f"different station set]")
 
     # per-station table + scatter
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
-    names = list(methods)
-    with open(args.out + "_stations.csv", "w", newline="") as f:
+    with open(args.out + "_stations.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["station", "coherence", "gps_phase", "snaphu_phase"]
-                   + [f"{n}_phase" for n in names])
-        for r, gp in zip(recs, gps_p):
-            coh_s = f"{r['coh']:.3f}" if np.isfinite(r["coh"]) else ""
-            w.writerow([r["station"], coh_s, f"{gp:.3f}", f"{r['snaphu']:.3f}"]
-                       + [f"{r[n]:.3f}" if np.isfinite(r[n]) else "" for n in names])
+        w.writerow(["station", "lon", "lat", "coherence", "gps_phase", "retained"]
+                   + [f"{name}_phase" for name in methods])
+        for r, retained in zip(recs, common):
+            w.writerow([r["station"], r["lon"], r["lat"], r["coherence"], r["gps"], int(retained)]
+                       + [r["phases"][name] for name in methods])
     print(f"  per-station: {args.out}_stations.csv")
+    if common.sum() < 3:
+        return
     try:
         import matplotlib
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
         fig, a = plt.subplots(figsize=(6, 6))
-        a.plot(gps_p, sn_p - (sn_p - gps_p).mean(), "o", label="SNAPHU", alpha=0.7)
-        for n in names:
-            v = np.array([r[n] for r in recs]); m = np.isfinite(v)
-            if m.sum():
-                a.plot(gps_p[m], v[m] - (v[m] - gps_p[m]).mean(), "s", label=n, alpha=0.7)
-        lim = [gps_p.min(), gps_p.max()]
+        gps_common = gps_p[common]
+        for name, values in phase.items():
+            selected = values[common]
+            a.plot(gps_common, selected - (selected - gps_common).mean(),
+                   "o" if name == reference_name else "s", label=name, alpha=0.7)
+        lim = [gps_common.min(), gps_common.max()]
         a.plot(lim, lim, "k--", lw=1)
         a.set_xlabel("GPS LOS phase (rad)"); a.set_ylabel("InSAR unwrapped (rad, ref-aligned)")
         a.legend(frameon=False); fig.tight_layout()

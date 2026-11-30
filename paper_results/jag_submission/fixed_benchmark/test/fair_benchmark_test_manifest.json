@@ -1,0 +1,232 @@
+{
+  "data": {
+    "absolute_band": null,
+    "augment": {
+      "d4": true,
+      "enabled": true,
+      "noise_std": [
+        0.3,
+        2.5
+      ],
+      "patch_scale": 32.0,
+      "patchy": true,
+      "prob": 0.9,
+      "scale": [
+        0.4,
+        1.1
+      ]
+    },
+    "batch_size": 8,
+    "clamp_k": true,
+    "coherence_band": 2,
+    "drop_last": null,
+    "epoch_size": 30000,
+    "files": null,
+    "img_size": 256,
+    "input_grad": true,
+    "limit": null,
+    "num_workers": 4,
+    "pin_memory": null,
+    "return_labels": true,
+    "root": "data",
+    "source": "dlpu",
+    "split": "test_real",
+    "synthetic": {
+      "atm_beta": 2.67,
+      "atm_enabled": true,
+      "atm_std_rad": [
+        0.0,
+        4.0
+      ],
+      "coherence_beta": 3.0,
+      "coherence_mean": [
+        0.4,
+        0.95
+      ],
+      "deformation_types": [
+        "okada",
+        "mogi",
+        "subsidence",
+        "none"
+      ],
+      "deformation_weights": [
+        0.4,
+        0.25,
+        0.25,
+        0.1
+      ],
+      "difficulty": 0.5,
+      "domain_protocol": false,
+      "domain_types": [
+        "fault",
+        "volcanic",
+        "subsidence",
+        "atmosphere"
+      ],
+      "domain_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "flat_enabled": true,
+      "flat_max_rad": [
+        0.0,
+        20.0
+      ],
+      "forced_domain": null,
+      "heading_deg": -12.0,
+      "img_size": 256,
+      "incidence_deg": 38.0,
+      "looks": 8,
+      "low_coherence_patches": 3,
+      "pixel_spacing_m": 90.0,
+      "topo_beta": 2.5,
+      "topo_enabled": true,
+      "topo_max_rad": [
+        5.0,
+        60.0
+      ],
+      "wavelength_m": 0.0555
+    },
+    "val_size": 500,
+    "weight_reduce": "mean",
+    "wrapped_band": 1
+  },
+  "denet_checkpoint": {
+    "path": "checkpoints/dlpu/denet_last.pt",
+    "sha256": "8ccd2d07e5dac56b39e0b7242eef44e2711e70160d66b0396d393a37ce4dbd72",
+    "size": 1283001
+  },
+  "edge_checkpoint": {
+    "path": "checkpoints/edge_dlpu_clean.pt",
+    "sha256": "c09dbc6c4669ad04b8135253f4dcd02bd91f8e13970d17cf23111348fa7316bc",
+    "size": 383521311
+  },
+  "methods": [
+    "learned_signed",
+    "learned_unsigned",
+    "unit_mcf",
+    "denet",
+    "snaphu"
+  ],
+  "protocol": 1,
+  "runtime_device": "cuda",
+  "snaphu": [
+    {
+      "cost": "defo",
+      "information": "uniform",
+      "key": "snaphu:uniform:defo:1",
+      "method": "SNAPHU (uniform, defo, L=1)",
+      "nlooks": 1.0
+    },
+    {
+      "cost": "defo",
+      "information": "uniform",
+      "key": "snaphu:uniform:defo:4",
+      "method": "SNAPHU (uniform, defo, L=4)",
+      "nlooks": 4.0
+    },
+    {
+      "cost": "defo",
+      "information": "uniform",
+      "key": "snaphu:uniform:defo:8",
+      "method": "SNAPHU (uniform, defo, L=8)",
+      "nlooks": 8.0
+    },
+    {
+      "cost": "defo",
+      "information": "uniform",
+      "key": "snaphu:uniform:defo:16",
+      "method": "SNAPHU (uniform, defo, L=16)",
+      "nlooks": 16.0
+    },
+    {
+      "cost": "smooth",
+      "information": "uniform",
+      "key": "snaphu:uniform:smooth:1",
+      "method": "SNAPHU (uniform, smooth, L=1)",
+      "nlooks": 1.0
+    },
+    {
+      "cost": "smooth",
+      "information": "uniform",
+      "key": "snaphu:uniform:smooth:4",
+      "method": "SNAPHU (uniform, smooth, L=4)",
+      "nlooks": 4.0
+    },
+    {
+      "cost": "smooth",
+      "information": "uniform",
+      "key": "snaphu:uniform:smooth:8",
+      "method": "SNAPHU (uniform, smooth, L=8)",
+      "nlooks": 8.0
+    },
+    {
+      "cost": "smooth",
+      "information": "uniform",
+      "key": "snaphu:uniform:smooth:16",
+      "method": "SNAPHU (uniform, smooth, L=16)",
+      "nlooks": 16.0
+    },
+    {
+      "cost": "defo",
+      "information": "phase_proxy",
+      "key": "snaphu:phase_proxy:defo:1",
+      "method": "SNAPHU (phase_proxy, defo, L=1)",
+      "nlooks": 1.0
+    },
+    {
+      "cost": "defo",
+      "information": "phase_proxy",
+      "key": "snaphu:phase_proxy:defo:4",
+      "method": "SNAPHU (phase_proxy, defo, L=4)",
+      "nlooks": 4.0
+    },
+    {
+      "cost": "defo",
+      "information": "phase_proxy",
+      "key": "snaphu:phase_proxy:defo:8",
+      "method": "SNAPHU (phase_proxy, defo, L=8)",
+      "nlooks": 8.0
+    },
+    {
+      "cost": "defo",
+      "information": "phase_proxy",
+      "key": "snaphu:phase_proxy:defo:16",
+      "method": "SNAPHU (phase_proxy, defo, L=16)",
+      "nlooks": 16.0
+    },
+    {
+      "cost": "smooth",
+      "information": "phase_proxy",
+      "key": "snaphu:phase_proxy:smooth:1",
+      "method": "SNAPHU (phase_proxy, smooth, L=1)",
+      "nlooks": 1.0
+    },
+    {
+      "cost": "smooth",
+      "information": "phase_proxy",
+      "key": "snaphu:phase_proxy:smooth:4",
+      "method": "SNAPHU (phase_proxy, smooth, L=4)",
+      "nlooks": 4.0
+    },
+    {
+      "cost": "smooth",
+      "information": "phase_proxy",
+      "key": "snaphu:phase_proxy:smooth:8",
+      "method": "SNAPHU (phase_proxy, smooth, L=8)",
+      "nlooks": 8.0
+    },
+    {
+      "cost": "smooth",
+      "information": "phase_proxy",
+      "key": "snaphu:phase_proxy:smooth:16",
+      "method": "SNAPHU (phase_proxy, smooth, L=16)",
+      "nlooks": 16.0
+    }
+  ],
+  "split": "test",
+  "timing_definition": "wall time per scene; neural rows include inference plus their MCF solve",
+  "uniform_coherence": 1.0
+}

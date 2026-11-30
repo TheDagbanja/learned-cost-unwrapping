@@ -1,0 +1,14 @@
+{
+  "study": "cband",
+  "method": "unsigned",
+  "train_band": null,
+  "seed": 43,
+  "epochs": 25,
+  "batch_size": 8,
+  "lr": 0.0002,
+  "source_sha256": "c09dbc6c4669ad04b8135253f4dcd02bd91f8e13970d17cf23111348fa7316bc",
+  "training_observations": 30000,
+  "test_limit": null,
+  "device_type": "cuda",
+  "dataset_root": "data/InSAR-DLPU"
+}

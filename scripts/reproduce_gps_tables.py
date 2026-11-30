@@ -5,9 +5,10 @@ This is an independent, turnkey re-derivation of Table V (and the Amatrice /
 Kumamoto tie values in Sec. V-F): it re-applies the coherence gate and the
 aligned-RMSE metric to the committed per-station CSVs, so a coauthor or reviewer
 can confirm the station counts and per-method residuals without rerunning the
-unwrappers or touching the rasters. The CSV already stores the sign-calibrated
-GPS phase (gps_validate applies the SNAPHU-correlation flip before writing), so
-no re-calibration is needed here.
+unwrappers or touching the rasters. Legacy files store the sign selected by
+the old evaluator and label the bundled HyP3 raster ``snaphu_phase``.
+Reproducing those files preserves their recorded values. Use the raw
+products and GNSS offsets to verify the physical phase convention.
 
     python -m scripts.reproduce_gps_tables \\
         outputs/gps_ridgecrest_v2_gated_stations.csv \\
@@ -41,9 +42,10 @@ def _load(path):
 
 def _fnum(s):
     try:
-        return float(s)
+        value = float(s)
     except (ValueError, TypeError):
         return None
+    return value if math.isfinite(value) else None
 
 
 def _aligned_rmse(pred, gps):
@@ -54,7 +56,7 @@ def _aligned_rmse(pred, gps):
 
 def reproduce(path, min_coh):
     rows, method_cols, has_coh = _load(path)
-    methods = ["snaphu_phase"] + [c for c in method_cols if c != "snaphu_phase"]
+    methods = method_cols
 
     kept = []
     dropped_gate = []
@@ -78,6 +80,8 @@ def reproduce(path, min_coh):
     elif not has_coh and min_coh > 0:
         print(f"(no coherence column in CSV; gate not applied)")
     print(f"common stations scored: n = {n}")
+    if not n:
+        return n
     print(f"{'method':16s}{'RMSE (rad)':>12}{'RMSE (cm)':>11}")
     gps = [g for _, g, _ in kept]
     table = []

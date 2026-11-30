@@ -176,15 +176,16 @@ def _build_dual(M: int, N: int, R: np.ndarray,
     return n_nodes, supply, arcs
 
 
-def _flows_ortools(n_nodes, supply, arcs, big):
+def _flows_ortools(n_nodes, supply, arcs, big, capacities=None):
     """Solve with OR-Tools SimpleMinCostFlow (exact; handles parallel arcs)."""
     from ortools.graph.python import min_cost_flow as ortools_mcf
 
     smcf = ortools_mcf.SimpleMinCostFlow()
     fwd, bwd = [], []
-    for minus, plus, cpos, cneg, _ in arcs:
-        fwd.append(smcf.add_arc_with_capacity_and_unit_cost(minus, plus, big, cpos))
-        bwd.append(smcf.add_arc_with_capacity_and_unit_cost(plus, minus, big, cneg))
+    for i, (minus, plus, cpos, cneg, _) in enumerate(arcs):
+        capacity = big if capacities is None else capacities[i]
+        fwd.append(smcf.add_arc_with_capacity_and_unit_cost(minus, plus, capacity, cpos))
+        bwd.append(smcf.add_arc_with_capacity_and_unit_cost(plus, minus, capacity, cneg))
     for node in range(n_nodes):
         smcf.set_node_supply(node, supply[node])
     status = smcf.solve()
