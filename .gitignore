@@ -86,3 +86,6 @@ src/src/
 ext_dl/ext_dl/
 IMPLEMENTATION_NOTES.md
 PENDING_SERVER_RUNS.md
+
+# Local manuscript result tables
+/paper_results/
