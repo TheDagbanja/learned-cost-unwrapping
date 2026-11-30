@@ -5,7 +5,7 @@ Unwrapping: C-Band Failure Tails and Cross-Band Limits**. A learned edge
 predictor assigns direction-dependent costs to integer ambiguity corrections
 in a residue-constrained minimum-cost-flow solver.
 
-## JAG results and reproduction
+## results and reproduction
 
 On 1,000 held-out simulated C-band scenes, signed decoding reduced CVaR95
 RMSE from 6.18 to 2.79 rad across seeds 42–44 relative to a separately
